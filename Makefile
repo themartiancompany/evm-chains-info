@@ -19,13 +19,22 @@
 #    You should have received a copy of the GNU Affero General Public License
 #    along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+SHELL ?= bash
 PREFIX ?= /usr/local
 _PROJECT=evm-chains-info
+_PROJECT_NPM=$(_PROJECT)
 DOC_DIR=$(DESTDIR)$(PREFIX)/share/doc/$(_PROJECT)
 BIN_DIR=$(DESTDIR)$(PREFIX)/bin
 LIB_DIR=$(DESTDIR)$(PREFIX)/lib/$(_PROJECT)
 MAN_DIR?=$(DESTDIR)$(PREFIX)/share/man
+NODE_DIR=$(DESTDIR)$(PREFIX)/lib/node_modules/$(_PROJECT_NPM)
 
+_MAKE_LINK=\
+  ln \
+    -s
+_MAKE_EXE=\
+  chmod \
+    755
 _INSTALL_FILE=\
   install \
     -vDm644
@@ -69,14 +78,21 @@ shellcheck:
 
 install: install-npm install-scripts install-doc install-man
 
-install-scripts:
+install-scripts: install-node-scripts install-bash-scripts
+
+install-bash-scripts:
 
 	$(_INSTALL_EXE) \
-	  "$(_PROJECT)/$(_PROJECT)" \
+	  "$(_PROJECT)/bash/$(_PROJECT)" \
 	  "$(BIN_DIR)/$(_PROJECT)"
-	$(_INSTALL_EXE) \
-	  "$(_PROJECT)/$(_PROJECT)-js" \
-	  "$(LIB_DIR)/$(_PROJECT)-js"
+
+install-node-scripts:
+
+	cd \
+	  "$(_PROJECT)/nodejs"; \
+	make \
+	  install-scripts
+
 
 install-npm:
 
@@ -86,16 +102,16 @@ install-npm:
 	  "install-npm"
 	$(_INSTALL_DIR) \
 	  "$(BIN_DIR)"
-	ln \
-	  -s \
+	$(_MAKE_LINK) \
 	  "$(BIN_DIR)/$(_PROJECT).js"
 	  "$(BIN_DIR)/$(_PROJECT)" || \
 	true
 	$(_INSTALL_DIR) \
 	  "$(LIB_DIR)"
-	$(_INSTALL_EXE) \
-	  "$(_PROJECT)/nodejs/lib$(_PROJECT)" \
-	  "$(LIB_DIR)/$(_PROJECT)-js"
+	$(_MAKE_LINK) \
+	  "$(PREFIX)/lib/node_modules/$(_PROJECT_NPM)" \
+	  "$(LIB_DIR)/nodejs" || \
+	true; \
 
 install-doc:
 
@@ -111,5 +127,14 @@ install-man:
 	rst2man \
 	  "man/$(_PROJECT).1.rst" \
 	  "$(MAN_DIR)/man1/$(_PROJECT).1"
+
+uninstall-scripts:
+
+	rm \
+	 -rf \
+	"$(DESTDIR)$(PREFIX)/bin/$(_PROJECT)"{"",".js"} \
+	"$(LIB_DIR)" \
+	"$(LIB_DIR)" \
+	"$(NODE_DIR)"
 
 .PHONY: check install install-doc install-man install-scripts shellcheck
