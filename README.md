@@ -31,18 +31,19 @@ Returns information about EVM chains.
 
 This program is a dependency for the
 [EVM Contracts Tools](
-  https://github.com/themartiancompany/evm-contracts-tools)
-and the [EVM Library](
-  https://github.com/themartiancompany/libevm)
+  https://evm-contracts-tools.humaninstrumentalityproject.org)
+and the
+[EVM Library](
+  https://libevm.humaninstrumentalityproject.org)
 (`libevm`).
 
 This program has two reference implementation,
 one in Bash using the
 [Crash Bash](
-  https://github.com/themartiancompany/crash-bash)
+  https://crash-bash.humaninstrumentalityproject.org)
 library and one in Javascript using the
 [Crash Javascript](
-  https://github.com/themartiancompany/crash-bash)
+  https://crash-js.humaninstrumentalityproject.org)
 library.
 
 ## Installation
@@ -58,7 +59,7 @@ make \
 It has officially been published on the
 the uncensorable
 [Ur](
-  https://github.com/themartiancompany/ur)
+  https://ur.humaninstrumentalityproject.org)
 user repository and application store as
 `evm-chains-info`.
 The source code is published on the
@@ -78,7 +79,7 @@ A censorable HTTP Github mirror (
   https://github.com/themartiancompany/gur)
 of the
 [universal recipe](
-  https://github.com/themartiancompany/ur/blob/master/docs/UniversalRecipes.md)
+  https://ur.docs.humaninstrumentalityproject.org/UniversalRecipes.md)
 published there is hosted on
 [themartiancompany/evm-chains-info-ur](
   https://github.com/themartiancompany/evm-chains-info-ur).
@@ -97,6 +98,11 @@ npm \
     "evm-chains-info"
 ```
 
+A mirror of the program is source is available on
+The Martian Company's Github namespace on
+[`themartiancompany/evm-chains-info`](
+  https://github.com/themartiancompany/evm-chains-info).
+
 # Documentation
 
 The manual can be consulted with
@@ -106,7 +112,46 @@ man \
   evm-chains-info
 ```
 
+### Documentation
+
+LibEVM software development library
+can be consulted on the
+[`libevm-docs`](
+  https://github.com/themartiancompany/libevm-docs)
+repository's
+[Github Pages](
+  https://themartiancompany.github.io/libevm-docs).
+
+
+#### Manuals
+
+Manual entries for the `evm-chains-info` program
+can be consulted using the `man` utility and are
+automatically installed with the program.
+
+```bash
+man \
+  evm-chains-info
+```
+
+The program manuals can be browsed in HTML format on
+[`evm-chains-info.man.humaninstrumentalityproject.org`](
+  https://evm-chains-info.man.humaninstrumentalityproject.org).
+
+A mirror of the
+[`man`](
+  https://github.com/themartiancompany/evm-chains-info-man)
+submodule repository containing manuals' source
+code is on The Martian Company's
+[Github Pages](
+  https://themartiancompany.github.io/evm-chains-info-man). 
+
+
 ## License
 
-This program is released by Pellegrino Prevete under the terms
-of the GNU Affero General Public License version 3.
+EVM Chains Info is released by Pellegrino Prevete under the terms of the
+[GNU Affero General Public License version 3](
+  COPYING).
+
+- [Program authors](
+    AUTHORS.rst)
